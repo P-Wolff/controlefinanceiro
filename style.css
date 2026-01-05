@@ -1024,3 +1024,153 @@ h3 {
         width: 120px;
     }
 }
+
+/* =====================================================
+   MOBILE – AJUSTE GERAL (Galaxy A52)
+===================================================== */
+@media (max-width: 480px) {
+
+    body {
+        padding: 0 8px;
+    }
+
+    h1 {
+        font-size: 28px;
+        padding-bottom: 16px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    /* APP */
+    .app-main {
+        padding: 8px;
+        overflow: auto;
+    }
+
+    /* DASHBOARD VIRA COLUNA */
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* ORDEM DAS COLUNAS */
+    .col-esquerda {
+        order: 1;
+        margin-top: 0;
+    }
+
+    .col-meio {
+        order: 2;
+    }
+
+    .col-direita {
+        order: 3;
+    }
+
+    /* FORM + COELHO */
+    .form-wrapper {
+        flex-direction: column;
+        gap: 16px;
+        padding: 12px;
+    }
+
+    #mascote img {
+        width: 120px;
+    }
+
+    .form-linha {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #descricao {
+        width: 100%;
+    }
+
+    .form-acoes {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* CARDS RESUMO */
+    .resumo {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card-resumo strong {
+        font-size: 20px;
+    }
+
+    /* GRÁFICO MENSAL */
+    .graficos-topo {
+        height: 280px;
+        padding: 12px;
+    }
+
+    /* PIZZAS – UMA POR LINHA */
+    .graficos-pizzas {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .grafico-pizza {
+        height: 260px;
+    }
+
+    .grafico-pizza canvas {
+        max-width: 200px !important;
+        max-height: 200px !important;
+    }
+
+    /* CATEGORIAS ANUAIS */
+    .categorias-container {
+        grid-template-columns: repeat(2, 1fr);
+        max-height: 280px;
+    }
+
+    .categoria-box {
+        height: 140px;
+    }
+
+    /* DETALHAMENTO */
+    .detalhamento-container {
+        grid-template-columns: 1fr;
+        max-height: unset;
+    }
+
+    .detalhamento-filtros {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+    }
+
+    .detalhamento-filtro {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .detalhamento-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .detalhamento-item .valor {
+        text-align: left;
+    }
+
+    /* TABELA */
+    .tabela-scroll {
+        max-height: 240px;
+    }
+
+    .tabela-dashboard th,
+    .tabela-dashboard td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+}
