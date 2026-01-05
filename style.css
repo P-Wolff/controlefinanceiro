@@ -1,0 +1,1026 @@
+/* =====================================================
+   RESET BÁSICO
+===================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =====================================================
+   BODY
+===================================================== */
+:root {
+    --bg: #0f172a;
+    --card: #111827;
+    --text: #e5e7eb;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+
+    padding-left: 10px;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body.light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #111827;
+}
+
+.app-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 35px;
+    font-size: 50px;
+    text-shadow: 0px 6px 6px black;
+}
+
+h3 {
+    text-align: center;
+    text-shadow: 0px 3px 7px black;
+}
+
+/* =====================================================
+   HEADER NO BODY
+===================================================== */
+
+.app-header {
+    height: 70px; /* fixo e pequeno */
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.app-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 420px; /* esquerda | direita */
+    gap: 16px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+/* =====================================================
+   DASHBOARD PRINCIPAL
+   Cria as 3 colunas: esquerda | meio | direita
+===================================================== */
+.dashboard {
+    display: grid;
+    grid-template-columns: 200px 1fr 564px;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+/* =====================================================
+   COLUNA ESQUERDA – ESTRUTURA GERAL
+===================================================== */
+.col-esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 50px;
+}
+
+/* =====================================================
+   META – TIPO (Mensal / Anual)
+   Estilo botão em vez de cascata
+===================================================== */
+#meta-tipo {
+    appearance: none;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #f1f1f1;
+    cursor: pointer;
+}
+
+/* =====================================================
+   INPUT VALOR DA META
+   - Sem setinhas
+   - Compacto
+   - Texto maior
+===================================================== */
+#meta-valor {
+    width: 140px;
+    padding: 6px 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* remove setinhas do input number */
+#meta-valor::-webkit-inner-spin-button,
+#meta-valor::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+#meta-valor {
+    -moz-appearance: textfield;
+}
+
+/* =====================================================
+   BOTÕES – SALVAR / LIMPAR META
+   - Compactos
+   - Hover com brilho
+   - Clique com feedback
+===================================================== */
+#btn-salvar-meta,
+#btn-limpar-meta {
+    width: fit-content;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+/* Botão salvar */
+#btn-salvar-meta {
+    background: #4ade80;
+    color: #064e3b;
+}
+
+#btn-salvar-meta:hover {
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34,197,94,.6);
+}
+
+#btn-salvar-meta:active {
+    transform: scale(0.95);
+}
+
+/* Botão limpar */
+#btn-limpar-meta {
+    background: #fca5a5;
+    color: #7f1d1d;
+}
+
+#btn-limpar-meta:hover {
+    background: #f87171;
+    box-shadow: 0 0 10px rgba(248,113,113,.6);
+}
+
+#btn-limpar-meta:active {
+    transform: scale(0.95);
+}
+
+/* =====================================================
+   FILTROS (ANO / MÊS)
+   - Remove bolinhas
+   - Destaque no selecionado
+===================================================== */
+.filtros {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+}
+
+#filtro-mes {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 6px;
+
+}
+
+#filtro-ano,
+#filtro-mes {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+#filtro-ano li,
+#filtro-mes li {
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* hover */
+#filtro-ano li:hover,
+#filtro-mes li:hover {
+    background: #e5e7eb;
+}
+
+/* item ativo (JS já aplica font-weight) */
+#filtro-ano li[style*="bold"],
+#filtro-mes li[style*="bold"] {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+@media (max-width: 900px) {
+    #filtros {
+        max-height: 400px;
+    }
+
+    #filtro-mes {
+        max-height: 220px;
+    }
+}
+
+/* =====================================================
+   COLUNA CENTRAL — LAYOUT DEFINITIVO
+===================================================== */
+.col-meio {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 10px;
+}
+
+.form-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    background: var(--card);
+    padding: 16px;
+    border-radius: 16px;
+}
+
+/* =====================================================
+   MASCOTE (COELHO)
+   - Centralizado
+   - Imagem maior
+===================================================== */
+#mascote {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mascote img {
+           /* aumenta o coelho */
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===========================
+   FORMULÁRIO DE INSERÇÃO
+=========================== */
+#form {
+    flex: 1;                
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;              
+}
+
+.form {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+
+}
+
+/* linhas com 2 colunas */
+.form-linha {
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+}
+
+/* inputs e selects compactos */
+.form-linha input,
+.form-linha select {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* botão compacto */
+.form-acoes button {
+    height: 34px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* descrição ocupa tudo */
+#descricao {
+    width: 50%;
+}
+
+/* Remove setinhas do number */
+#valor::-webkit-inner-spin-button,
+#valor::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+#valor {
+    -moz-appearance: textfield;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+    .form-linha {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   TIPO + BOTÕES
+===================================================== */
+.form-acoes {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    width: 100%;
+}
+
+.form-acoes select,
+.form-acoes button {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.form-acoes button {
+    background: #4f46e5;
+    color: #fff;
+}
+
+#tipo option[value="ENTRADA"] {
+    color: #22c55e;
+}
+
+#tipo option[value="SAIDA"] {
+    color: #ef4444;
+}
+
+/* =====================================================
+   RESUMO (CARDS)
+===================================================== */
+.resumo {
+    display: flex;
+    gap: 20px;
+}
+
+#financeiro {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+}
+
+#financeiro p {
+    flex: 1;
+    background: var(--card);
+    color: #fff;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+/* =====================================================
+   CARDS DE RESUMO (MEIO)
+===================================================== */
+.resumo {
+    display: flex;
+    gap: 20px;
+}
+
+/* Card base */
+.card-resumo {
+    position: relative;
+    flex: 1;
+    background: var(--card);
+    color: #fff;
+    padding: 16px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Título */
+.card-resumo .titulo {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Valor */
+.card-resumo strong {
+    font-size: 22px;
+    display: block;
+    margin-top: 6px;
+}
+
+/* Ondinha decorativa */
+.card-resumo .onda {
+    position: absolute;
+    bottom: -18px;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: radial-gradient(
+        circle at 50% 0%,
+        rgba(255,255,255,0.35),
+        transparent 70%
+    );
+    opacity: 0.6;
+    filter: blur(2px);
+}
+
+/* Cores específicas */
+.card-resumo.entrada .onda {
+    background: radial-gradient(circle at 50% 0%, #60a5fa, transparent 70%);
+}
+
+.card-resumo.saida .onda {
+    background: radial-gradient(circle at 50% 0%, #f472b6, transparent 70%);
+}
+
+.card-resumo.saldo .onda {
+    background: radial-gradient(circle at 50% 0%, #818cf8, transparent 70%);
+}
+
+/* =====================================================
+   GRÁFICO MENSAL - IGUAL AO DASHBOARD
+===================================================== */
+.graficos-topo {
+    background: var(--card);
+    height: 350px;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px #1f2933;
+}
+
+.graficos-topo h3 {
+    color: #e5e7eb;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.graficos-topo canvas {
+    width: 100% !important;
+    height: 95% !important;
+}
+
+/* =====================================
+   DETALHAMENTO DE DESPESAS
+===================================== */
+.detalhamento-container {
+    display: grid;
+    grid-template-columns: 1fr 160px;
+    gap: 24px;
+
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 4px;
+    overflow: hidden;
+}
+
+#detalhamento-despesas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 20px;
+    background: linear-gradient(180deg, #0f172a, #020617);
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(0,0,0,.4);
+
+}
+
+#detalhamento-despesas h3 {
+    font-size: 18px;
+    color: #e5e7eb;
+}
+
+/* =========================
+   LISTA
+========================= */
+.detalhamento-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    max-height: 260px;  
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Scroll bonito (Chrome / Edge) */
+.detalhamento-lista::-webkit-scrollbar {
+    width: 6px;
+}
+
+.detalhamento-lista::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+}
+
+#lista-detalhamento {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.lista-detalhamento {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: rgba(255,255,255,0.04);
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+
+.detalhamento-lista .tag {
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Item individual */
+.detalhamento-item {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: center;
+    gap: 14px;
+
+    background: rgba(255,255,255,0.04);
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+/* descrição */
+.detalhamento-item .descricao {
+    font-size: 14px;
+    color: #e5e7eb;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* barra */
+.barra-container {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    transition: width .4s ease;
+}
+
+/* valor */
+.detalhamento-item .valor {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c7d2fe;
+    min-width: 90px;
+    text-align: right;
+}
+
+/* =========================
+   FILTROS DETALHAMENTO MENSAL
+========================= */
+
+.detalhamento-filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.detalhamento-filtros::-webkit-scrollbar {
+    width: 6px;
+}
+
+.detalhamento-filtros::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+}
+
+.detalhamento-filtro {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    color: #e5e7eb;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .25s ease;
+    user-select: none;
+}
+
+.detalhamento-filtro:hover {
+    background: rgba(99,102,241,.25);
+}
+
+.detalhamento-filtro.ativo {
+    background: #6366f1;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+    .detalhamento-container {
+        grid-template-columns: 1fr;
+    }
+
+    .detalhamento-filtros {
+        flex-direction: row;
+        max-height: unset;
+        overflow-x: auto;
+    }
+
+    .detalhamento-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .detalhamento-item .valor {
+        text-align: left;
+    }
+
+    .detalhamento-filtro {
+        white-space: nowrap;
+    }
+
+}
+
+/* =====================================================
+   COLUNA DIREITA
+===================================================== */
+.col-direita {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.graficos-pizzas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.graficos-pizzas .card {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.graficos-pizzas h3 {
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+.grafico-pizza {
+    width: 100%;
+    height: 320px;
+    margin: auto;
+}
+
+.grafico-pizza canvas {
+    max-width: 240px !important;
+    max-height: 240px !important;
+}
+
+/* Pizzas mensal e anual lado a lado */
+.grafico-mensal {
+    display: flex;
+    gap: 10px;
+}
+
+.grafico-anual {
+    display: flex;
+    gap: 10px;
+}
+
+.categoria-box {
+    background: #1f2937;
+    padding: 10px;
+    border-radius: 12px;
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.categorias-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1px;
+
+    max-height: 360px; /* cabe ±8 gráficos */
+    overflow-y: auto;
+    padding-right: 6px;
+
+}
+
+.categoria-box {
+    background: #0f172a;
+    border-radius: 14px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    height: 160px;
+}
+
+.categoria-box canvas {
+    width: 90px !important;
+    height: 90px !important;
+}
+
+.categoria-label {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #e5e7eb;
+}
+
+/* scrollbar */
+.categorias-container::-webkit-scrollbar {
+    width: 6px;
+}
+.categorias-container::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 6px;
+}
+
+/* =====================================================
+   TABELA - ESTILO DASHBOARD
+===================================================== */
+.tabela-scroll {
+    max-height: 300px; /* ~10 linhas */
+    overflow-y: auto;
+    border-radius: 14px;
+}
+
+/* scrollbar bonita (opcional) */
+.tabela-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.tabela-scroll::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 6px;
+}
+
+.tabela-despesas {
+    flex: 1;
+}
+
+.tabela-dashboard {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Cabeçalho */
+.tabela-dashboard thead {
+    background: #1f2933;
+}
+
+.tabela-dashboard th {
+    padding: 12px;
+    text-align: left;
+    font-size: 13px;
+    color: #9ca3af;
+    font-weight: 600;
+    border-bottom: 1px solid #2b3440;
+}
+
+/* Linhas */
+.tabela-dashboard td {
+    padding: 12px;
+    font-size: 14px;
+    color: #e5e7eb;
+    border-bottom: 1px solid #1f2933;
+}
+
+/* Hover da linha */
+.tabela-dashboard tbody tr:hover {
+    background: #1f2933;
+}
+
+/* Categoria (coluna 1) */
+.tabela-dashboard td:first-child {
+    font-weight: 600;
+    color: #93c5fd;
+    cursor: pointer; 
+}
+
+/* Tipo */
+.tabela-dashboard td:nth-child(3) {
+    font-weight: bold;
+}
+
+.tabela-dashboard td:nth-child(3):contains("ENTRADA") {
+    color: #4ade80;
+}
+
+.tabela-dashboard td:nth-child(3):contains("SAIDA") {
+    color: #f87171;
+}
+
+/* Valor */
+.tabela-dashboard td:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Botão excluir */
+.tabela-dashboard button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #9ca3af;
+}
+
+.tabela-dashboard button:hover {
+    color: #f87171;
+}
+
+.tabela-dashboard td {
+    text-align: left;
+}
+
+.tabela-dashboard td:nth-child(3),
+.tabela-dashboard td:nth-child(4),
+.tabela-dashboard td:nth-child(5) {
+    text-align: center;
+}
+
+
+/* =====================================================
+   TABELA DE INSERÇÕES
+===================================================== 
+
+.dashboard-direita {
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+
+.tabela-despesas {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    border-radius: 14px;
+    padding: 16px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.tabela-despesas table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabela-despesas th {
+    color: #94a3b8;
+    text-align: left;
+    padding-bottom: 8px;
+}
+
+.tabela-despesas td {
+    padding: 6px 0;
+    border-bottom: 1px solid #1e293b;
+}
+
+.tabela-despesas button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+*/
+
+/* =====================================================
+   CARDS PADRÃO
+===================================================== */
+.card {
+    background: var(--card);
+}
+
+.card {
+    background: transparent;
+    padding: 0px;
+    border-radius: 10px;
+}
+
+.card-anuais {
+    min-height: 180px;
+}
+
+
+/* Área de personalização */
+.card.personalizacao {
+    margin-top: 10px;
+}
+
+#btn-resetar-tudo {
+    margin-top:10px;
+    background:#ef4444;
+    color:#fff;
+}
+
+#detalhamento-despesas {
+    border: 1px solid rgba(99,102,241,.4);
+}
+
+/* =====================================================
+   RESPONSIVIDADES
+===================================================== */
+
+@media (max-width: 900px) {
+    .app-main {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .col-direita {
+        order: -1; /* gráficos sobem */
+    }
+
+    .graficos-pizzas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .form-wrapper {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    #mascote img {
+        width: 120px;
+    }
+}

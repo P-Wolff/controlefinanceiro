@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <title>Controle Financeiro</title>
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="app-container">
+            <!-- header -->
+            
+            <!-- dashboard -->
+            <div class="dashboard">
+
+                <div class="col-esquerda">
+                    <!-- meta -->
+                    <h3>Meta Financeira</h3>
+
+                    <select id="meta-tipo">
+                        <option value="MENSAL">Mensal</option>
+                        <option value="ANUAL">Anual</option>
+                    </select>
+
+                    <input type="number" id="meta-valor" placeholder="R$0,00">
+                    <button id="btn-salvar-meta">Salvar Meta</button>
+
+                    <p id="meta-info"></p>
+                    <p>Meta atual: R$ <span id="meta-atual">0.00</span></p>
+                    <p>Guardado: R$ <span id="meta-guardado">0.00</span></p>
+
+                    <button id="btn-limpar-meta">🔄 Limpar Meta</button>
+                
+                    <!-- filtros -->
+                    <div class="filtros">
+                        <h3>Filtros</h3>
+
+                        <div id="filtros">
+                            <div>
+                                <strong>Ano</strong>
+                                <ul id="filtro-ano"></ul>
+                            </div>
+
+                            <br>
+
+                            <div>
+                                <strong>Mês</strong>
+                                <ul id="filtro-mes"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-meio">
+                    <div class="form-wrapper">
+                        <!-- mascote -->
+                        <div id="mascote">
+                            <img id="mascote-img" src="images/bunny_embarassed.png">
+                            <p id="mascote-humor"></p>
+                        </div>
+
+                        <!-- form -->
+                        <form id="form">
+                            <div class="form-linha">
+                                <input type="text" id="categoria" placeholder="Categoria" required>
+                                <input type="text" id="descricao" placeholder="Descrição" required>
+                                <input type="number" id="valor" placeholder="Valor" step="0.01" required>
+                            </div>
+
+                            <div class="form-acoes">
+                                <select id="tipo">
+                                    <option value="ENTRADA">Entrada</option>
+                                    <option value="SAIDA">Saída</option>
+                                </select>
+
+                                <button type="submit">Adicionar</button>
+                                <button type="button" id="btn-fecharmes">Fechar mês</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- resumo -->
+                    <div class="resumo">
+                        <div class="card-resumo entrada">
+                            <span class="titulo">Entradas</span>
+                            <strong>R$ <span id="entradas">0.00</span></strong>
+                            <div class="onda"></div>
+                        </div>
+
+                        <div class="card-resumo saida">
+                            <span class="titulo">Saídas</span>
+                            <strong>R$ <span id="saidas">0.00</span></strong>
+                            <div class="onda"></div>
+                        </div>
+
+                        <div class="card-resumo saldo">
+                            <span class="titulo">Saldo</span>
+                            <strong>R$ <span id="saldo">0.00</span></strong>
+                            <div class="onda"></div>
+                        </div>
+                    </div>
+
+                    <!-- gráfico mensal -->
+                    <div class="graficos-topo">
+                        <h3>Análise Mensal</h3>
+                        <canvas id="graficoMensal"></canvas>
+                    </div>
+
+                    <!-- DETALHAMENTO DE DESPESAS -->
+                    <section id="detalhamento-despesas">
+                        <h3>Detalhamento de Despesas</h3>
+
+                        <div class="detalhamento-container">
+                            <!-- LISTA COM BARRAS -->
+                            <div class="detalhamento-lista" id="lista-detalhamento">
+                                <!-- JS irá inserir aqui -->
+                            </div>
+
+                            <!-- FILTROS DE CATEGORIA -->
+                            <div class="detalhamento-filtros" id="filtros-detalhamento">
+                                <!-- JS irá inserir aqui -->
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="col-direita">
+                    <div class="graficos-pizzas">
+                        <div class="card grafico-pizza grafico-mensal">
+                            <h3>Despesas no mês</h3>
+                            <canvas id="pizzaMensal"></canvas>
+                        </div>
+
+                        <div class="card grafico-pizza grafico-anual">
+                            <h3>Despesas no Ano</h3>
+                            <canvas id="pizzaAnual"></canvas>
+                        </div>
+
+                    </div>
+
+                    <!-- categorias -->
+                    <div class="card">
+                        <div class="card-anuais">
+                            <!-- PIZZA DE CATEGORIAS -->
+                            <h3>Participação na base anual</h3>
+                            <div id="graficos-categorias" class="categorias-container"></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-direita">
+                        <div class="card tabela-despesas">
+                            <h3>Detalhamento</h3>
+                            <div class="tabela-scroll">
+                                <table class="tabela-dashboard">
+                                        <thead>
+                                            <tr>
+                                                <th>Categoria</th>
+                                                <th>Descrição</th>
+                                                <th>Tipo</th>
+                                                <th>Valor</th>
+                                                <th>Ação</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="lista"></tbody>
+                                </table>
+                            </div>                
+                        </div>
+                    </div>
+
+                    <!-- personalização -->
+                    <div class="card">
+                        <div class="card personalizacao">
+                            <h3>🎛️ Personalização</h3>
+                            <!-- Tema -->
+                            <label>Tema:</label>
+                            <select id="themeSelector">
+                                <option value="dark">Escuro</option>
+                                <option value="light">Claro</option>
+                            </select>
+
+                            <p>Em breve: temas, mascotes e cores 🎨🐰</p>
+                        </div>
+
+                        <button id="btn-resetar-tudo">
+                            🧹 Resetar Tudo
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
